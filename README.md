@@ -81,9 +81,6 @@ pip install -r requirements.txt
 Download the Breast Ultrasound Images (BUSI) dataset from the original publication:
 - Al-Dhabyani et al., *Data in Brief*, 2020: https://doi.org/10.1016/j.dib.2019.104863
 
-### Institutional Dataset: Breast
-The institutional Breast ultrasound dataset collected at Tongji Hospital (Wuhan, China) is **not included** in this repository due to patient privacy and institutional ethical restrictions. Please contact the corresponding author (`xugp@wit.edu.cn`) for reasonable academic requests.
-
 ### Expected Directory Layout
 Organize each dataset fold (e.g., `BUSI_1` .. `BUSI_5`, or any custom dataset folder) under `./dataset/`:
 
@@ -107,45 +104,6 @@ Dataset channel mean, standard deviation, and inverse-log class weights are comp
 
 ---
 
-## Usage
-
-### 1. Quick Model Sanity Check
-```bash
-python -m model.UNet
-```
-
-### 2. Training (Proposed FDF + MCAF Network)
-Default training settings match Section 4.1 of the paper (`512x512`, `Adam`, `lr=5e-5`, `batch_size=4`, `350 epochs`, weighted Cross-Entropy loss):
-
-```bash
-python train.py \
-  --model UNet \
-  --dataset BUSI_1 \
-  --data_root ./dataset \
-  --input_size 512,512 \
-  --batch_size 4 \
-  --lr 5e-5 \
-  --max_epochs 350 \
-  --optim adam \
-  --savedir ./checkpoints \
-  --gpus 0
-```
-
-Supported `--model` values:
-- `UNet` (or `Proposed`): **Proposed FDF + MCAF network** (`model/UNet.py`)
-- Baselines: `UNet_Baseline`, `UnetPlusPlus`, `AttUNet`, `UNext`, `SegNet`, `ContextNet`, `DeepLab`, `ENet`
-
-### 3. In-Domain & Cross-Domain Evaluation
-Evaluate a trained checkpoint on an in-domain or unseen target dataset (add `--save` to export segmentation mask visualizations):
-
-```bash
-python test.py \
-  --model UNet \
-  --dataset BUSI_1 \
-  --data_root ./dataset \
-  --checkpoint ./checkpoints/BUSI_1/UNet_bs4_gpu1_train/model_350.pth \
-  --save_seg_dir ./predictions \
-  --save
 ```
 
 For cross-domain evaluation (e.g., trained on `BUSI_1` and tested on an unseen domain `Target_1`), simply pass `--dataset Target_1` while pointing `--checkpoint` to the source-domain checkpoint.
@@ -162,10 +120,6 @@ Five-fold cross-validation results (mean ± std, %) reported in the paper:
 | BUSI → Breast | **Unseen** | **88.35 ± 0.20** | **87.68 ± 0.08** | **89.40 ± 0.42** | **77.86 ± 0.61** |
 | Breast → Breast | In-domain | 92.04 ± 0.22 | 90.86 ± 0.24 | 90.43 ± 0.15 | 84.29 ± 0.18 |
 | Breast → BUSI | **Unseen** | **79.96 ± 0.37** | **87.84 ± 0.48** | **77.28 ± 0.39** | **70.78 ± 0.61** |
-
-Computational complexity profiled at $512 \times 512 \times 3$ (FP32, batch size 1, NVIDIA RTX 4090):
-- **Parameters:** 42.82 M | **FLOPs (MACs):** 314.04 G | **Latency:** 27.58 ms | **Peak GPU Memory:** 947.7 MB
-
 ---
 
 ## Acknowledgements
