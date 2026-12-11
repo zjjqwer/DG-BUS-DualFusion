@@ -70,9 +70,6 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
 # Install remaining dependencies
 pip install -r requirements.txt
 ```
-
-> **Note:** `timm` is only required if you run the `UNext` baseline (`--model UNext`). Running the proposed model (`--model UNet`) does not require `timm`.
-
 ---
 
 ## Dataset Preparation
@@ -90,10 +87,6 @@ dataset/
     ├── val_list.txt
     └── test_list.txt
 ```
-
-
-For cross-domain evaluation (e.g., trained on `BUSI_1` and tested on an unseen domain `Target_1`), simply pass `--dataset Target_1` while pointing `--checkpoint` to the source-domain checkpoint.
-
 ---
 
 ## Main Results
@@ -112,7 +105,6 @@ Five-fold cross-validation results (mean ± std, %) reported in the paper:
 
 This codebase builds upon:
 - [Efficient-Segmentation-Networks](https://github.com/xiaoyufenfei/Efficient-Segmentation-Networks) (MIT License) for the training/evaluation scaffolding and selected segmentation baselines.
-- [EFDMix](https://github.com/YBZh/EFDM) (Zhang et al., CVPR 2022) for exact feature distribution mixing used in our FDF module.
 - [UNeXt](https://github.com/jeya-maria-jose/UNeXt-pytorch) (Valanarasu & Patel, MICCAI 2022) for the UNeXt baseline implementation.
 
 ---
