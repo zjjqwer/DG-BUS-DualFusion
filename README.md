@@ -81,9 +81,6 @@ pip install -r requirements.txt
 Download the Breast Ultrasound Images (BUSI) dataset from the original publication:
 - Al-Dhabyani et al., *Data in Brief*, 2020: https://doi.org/10.1016/j.dib.2019.104863
 
-### Expected Directory Layout
-Organize each dataset fold (e.g., `BUSI_1` .. `BUSI_5`, or any custom dataset folder) under `./dataset/`:
-
 ```text
 dataset/
 └── BUSI_1/
@@ -94,17 +91,6 @@ dataset/
     └── test_list.txt
 ```
 
-Example lines in `train_list.txt`:
-```text
-images/benign_26.png masks/benign_mask_26.png
-images/malignant_150.png masks/malignant_mask_150.png
-```
-
-Dataset channel mean, standard deviation, and inverse-log class weights are computed automatically on the first run and cached under `./dataset/inform/<dataset>_inform.pkl`.
-
----
-
-```
 
 For cross-domain evaluation (e.g., trained on `BUSI_1` and tested on an unseen domain `Target_1`), simply pass `--dataset Target_1` while pointing `--checkpoint` to the source-domain checkpoint.
 
