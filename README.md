@@ -13,10 +13,8 @@ Official PyTorch implementation of **"Domain-Generalized Breast Ultrasound Lesio
 
 Distribution shifts across ultrasound scanners, hospitals, and acquisition protocols often degrade breast lesion segmentation performance on unseen cohorts. We introduce a single-source domain generalization U-shaped network built on two dual adaptive feature fusion modules:
 
-1. **Feature Distribution Fusion (FDF) Module** (`inconv` in `model/UNet.py`, using `EFDMix` in `model/EFDmix.py`):
-   Replaces the standard U-Net input block with three parallel branches—a $3\times3$ dilated convolution (`dilation=3`), two sequential $3\times3$ convolutions followed by mixed-style feature perturbation (`EFDMix`), and a $1\times1$ convolution—to diversify input feature distributions during training.
-2. **Multi-Scale Channel Adaptive Fusion (MCAF) Module** (`Channelblock` in `model/UNet.py`):
-   Combines a $3\times3$ dilated convolution and a $5\times5$ convolution with learnable adaptive global pooling ($\alpha \cdot \mathrm{GAP} + (1-\alpha)\cdot \mathrm{GMP}$) and channel attention gating across both encoder and decoder stages.
+1. **Feature Distribution Fusion (FDF) Module:** Enhances feature diversity and discrimination at the input stage to improve cross-domain generalization across unseen ultrasound cohorts.
+2. **Multi-Scale Channel Adaptive Fusion (MCAF) Module:** Integrates multi-scale contextual information and adaptively recalibrates channel representations across encoder and decoder stages.
 
 ---
 
